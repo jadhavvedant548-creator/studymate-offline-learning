@@ -1,33 +1,37 @@
-# StudyMate — Smart Offline Learning Tool | Phase 10
+# VidyaSetu NM • Phase 13
 
-Complete English-only, non-AI educational prototype. No accounts, API keys, external libraries, remote fonts or backend. Original introductory sample lessons (not a verified college syllabus).
+A multilingual learning prototype for Nirman Lab, Problem Statement 1. The eight sample lessons work in English, Marathi and Hindi. No registration or API credentials are needed for core learning.
 
-## Run locally
-1. Extract the ZIP. Open the StudyMate_Phase10 folder in VS Code.
-2. Install the Live Server extension if needed. Right-click index.html → Open with Live Server.
-3. Wait for Offline library to display “Offline cache ready”. Disconnect internet and reload to test. Opening index.html directly supports basic functionality but not service-worker offline caching. Localhost or HTTPS is needed.
-4. Open Accessibility studio using Aa to select an English speech rate, text size, high contrast, reading-friendly spacing and reduced motion. Read-aloud uses browser/device speech synthesis; audible output and offline voices depend on the device.
+## Two-minute exhibition route
 
-## Features by phase
-1. Homepage, notes, practice, progress and feedback.
-2. Responsive dashboard, CSS 3D-style book art, animations, themes.
-3. Four subjects, 12 lessons, examples, search and filtering.
-4. 24 flashcards, guided reading, glossary, formula/rule sheet.
-5. English read-aloud with 5 speeds, pause/resume/stop, accessibility settings.
-6. 24 questions, instant explanations, XP and eight badges.
-7. Tasks, bookmarks, revision schedule with on-page due reminders.
-8. Offline service worker, web app manifest, downloadable text notes and print/save PDF.
-9. Progress charts, quiz history, downloadable reports and feedback, local storage.
-10. Dependency-free architecture, HTML escaping for user-entered content, hosting security headers, syntax checks and isolated browser checks.
+1. Select Marathi and keep bilingual reading on. Open My study plan, choose a reading preset and take Before learning. The suggested order considers the level, mistakes and completed lessons.
+2. Open Electricity and try VidyaAI → Worked example. Offline help uses prepared lesson explanations and keyword matching.
+3. Open Virtual Lab and set 12 V and 2 Ω. Check the result, 6 A. Record a second reading at 4 Ω and explain why the current halves.
+4. Complete After learning in Learning impact. Show the paired scores, the percentage-point change and the printable report. Report only actual results. One attempt per topic is a short check, not a long-term impact study.
+5. Open Learning passport for XP and badges. The printable completion certificate unlocks after completing eight lessons and solving all eight tasks.
 
-## Deploy with GitHub and Vercel
-Create a repository, upload the contents of this folder at repository root (index.html must be at root), commit, import the repository into Vercel, choose Other/no framework, leave build command and output directory at defaults for a static site, and deploy. No environment variables needed. Verify the resulting HTTPS site and offline cache on your own devices. Vercel deployment has not been performed.
+## Before sharing a computer
 
-## Data and testing
-All progress and feedback are local to the browser. They do not sync between devices or go to a teacher. Clearing browser data removes saved records. JSON/text exports are available; automatic import is not provided. Older V1.1 completion and feedback data can be migrated only when served from the same browser origin and storage remains available. Revision reminders are in-app only, not background notifications. See TEST_RESULTS.txt for tested and untested functions.
+Use Accessibility → Accessibility Studio → Export progress. Keep the JSON file private. It includes activity, saved vocabulary, XP, preferences and local assessment history. Personal notes are excluded. Old version 4 backups restore their original fields only. Progress belongs to this browser and origin. The offline HTML has separate storage.
 
-## Suggested final checks
-Test all 8 navigation pages, quizzes, downloads, print PDF, speech output, theme persistence, offline reload after cache ready, and mobile usability on your actual browser. Keep this ZIP as a backup.
+Learning impact → Switch learner clears the current learner’s notes, settings and progress after confirmation. It retains completed assessment sessions for aggregate reporting. Counts refer to sessions, not unique people. Reset progress in Progress removes the report history too, but keeps personal notes. Use separate browser profiles for private sessions.
 
-## Impact edition
-English-only, no AI. Adds five practical scenarios, guided steps, answer feedback and locally saved activity completion. The logbook's late-stage feedback on simple notes, offline access, voice and usability informs this design. Early civic-service research and multilingual requirements are not implemented in this learning-focused edition. Activities are illustrative, not a validated curriculum. Browser and real-user testing remain pending. Run with VS Code Live Server; verify offline after first connected load. Previous version remains unchanged.
+## Source files for the viva
+
+| File | What it does |
+| --- | --- |
+| index.html | Defines the page, navigation, main area and links to local assets. |
+| styles.css | Controls responsive layouts, colour themes, large text and printing. |
+| app.js | Contains the lessons, quiz, lab calculations, speech controls, reports and local storage. |
+| sw.js | Saves the app shell for offline use. Excludes the tutor endpoint. |
+| manifest.webmanifest and PNG icons | Provide app name and installation icons. |
+| api/tutor.js | Optional server-side Gemini handler. |
+| vercel.json | Configures browser security and caching headers. |
+
+## Run and maintain
+
+Serve this folder with VS Code Live Server or run `python -m http.server 8000` and open http://localhost:8000. Vercel serves the project root without a build command. The optional function requires Vercel or an equivalent local function runtime. For a release, change the matching cache identifier in app.js and sw.js together. After the first HTTPS or localhost visit, wait for the offline-ready message and test a reload with the network disabled.
+
+## Optional online tutoring
+
+Set GEMINI_API_KEY and GEMINI_MODEL to a server credential and a supported text model ID in the Vercel project, then redeploy. Never put credentials in browser code or Git. Ask online submits the selected topic, language and question. Keep private information out of questions. Unconfigured or unavailable responses fall back to local notes. The function limits requests per running instance. Set provider quotas before enabling public use. Browser speech voices and microphone support vary, and speech recognition may use the browser provider's network service.
